@@ -145,7 +145,7 @@ func ListIgnored(db *sql.DB) ([]Ignored, error) {
 	if err != nil {
 		return nil, fmt.Errorf("list ignored: %w", err)
 	}
-	defer rows.Close()
+	defer closeRows(rows)
 
 	var ignored []Ignored
 	for rows.Next() {
@@ -166,7 +166,7 @@ func ListGroups(db *sql.DB) ([]Group, error) {
 	if err != nil {
 		return nil, fmt.Errorf("list groups: %w", err)
 	}
-	defer rows.Close()
+	defer closeRows(rows)
 
 	var groups []Group
 	for rows.Next() {
@@ -245,7 +245,7 @@ func ListWorkflowsByGroup(db *sql.DB, groupID int64) ([]Workflow, error) {
 	if err != nil {
 		return nil, fmt.Errorf("list workflows: %w", err)
 	}
-	defer rows.Close()
+	defer closeRows(rows)
 
 	var workflows []Workflow
 	for rows.Next() {
@@ -273,7 +273,7 @@ func ListAllWorkflows(db *sql.DB) ([]Workflow, error) {
 	if err != nil {
 		return nil, fmt.Errorf("list all workflows: %w", err)
 	}
-	defer rows.Close()
+	defer closeRows(rows)
 
 	var workflows []Workflow
 	for rows.Next() {
@@ -379,4 +379,10 @@ func execPathStmtWithGroup(db *sql.DB, baseQuery string, groupID int64, paths []
 		return db.Exec(baseQuery+` = ?`, groupID, paths[0])
 	}
 	return db.Exec(baseQuery+` IN (?, ?)`, groupID, paths[0], paths[1])
+}
+
+func closeRows(rows *sql.Rows) {
+	if err := rows.Close(); err != nil {
+		fmt.Fprintf(os.Stderr, "close rows: %v\n", err)
+	}
 }

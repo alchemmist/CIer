@@ -61,7 +61,7 @@ func scanCmd(dbPath *string) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			defer database.Close()
+			defer closeDB(database)
 
 			return scan.Run(database, args)
 		},
@@ -79,7 +79,7 @@ func rollCmd(dbPath *string) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			defer database.Close()
+			defer closeDB(database)
 
 			cwd, err := os.Getwd()
 			if err != nil {
@@ -102,7 +102,7 @@ func removeCmd(dbPath *string) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			defer database.Close()
+			defer closeDB(database)
 
 			return manage.Remove(database)
 		},
@@ -120,7 +120,7 @@ func moveCmd(dbPath *string) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			defer database.Close()
+			defer closeDB(database)
 
 			return manage.Move(database)
 		},
@@ -151,7 +151,7 @@ func blacklistListCmd(dbPath *string) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			defer database.Close()
+			defer closeDB(database)
 
 			return manage.BlacklistList(database)
 		},
@@ -168,7 +168,7 @@ func blacklistAddCmd(dbPath *string) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			defer database.Close()
+			defer closeDB(database)
 
 			return manage.BlacklistAdd(database, args)
 		},
@@ -184,9 +184,15 @@ func blacklistRestoreCmd(dbPath *string) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			defer database.Close()
+			defer closeDB(database)
 
 			return manage.BlacklistRestore(database, args)
 		},
+	}
+}
+
+func closeDB(database *sql.DB) {
+	if err := database.Close(); err != nil {
+		fmt.Fprintf(os.Stderr, "close database: %v\n", err)
 	}
 }

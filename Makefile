@@ -64,7 +64,7 @@ test-cov:
 	go test ./... -coverprofile=./coverage.out -covermode=atomic -coverpkg=./...
 
 golangci-lint:
-	go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.12.2
 	$(GOLANGCI_LINT) run ./...
 
 lint: fmt-check vet golangci-lint
