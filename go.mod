@@ -3,7 +3,7 @@ module cier
 go 1.26.0
 
 require (
-	github.com/charmbracelet/bubbles v0.21.1-0.20250623103423-23b8fd6302d7
+	github.com/charmbracelet/bubbles/v2 v2.2.2
 	github.com/charmbracelet/huh v0.8.0
 	github.com/spf13/cobra v1.10.2
 	modernc.org/sqlite v1.61.1
